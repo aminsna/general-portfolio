@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amin – Portfolio</title>
+<meta name="claude:search" content="Bilingual (English and Persian) dark portfolio website for a motion, graphic and game artist. The home screen shows a short intro, contact links and three category cards: Motion, Graphic and Game art, each opening a gallery of projects with video and image viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Vazirmatn:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#0e0f14;--card:#171821;--line:#262733;--tx:#f3f3f7;--mu:#8e90a2;--ac:#9a8cff}
+--bg:#0e0f14;--card:#171821;--line:#2a2b38;--tx:#f3f3f7;--mu:#9496a8;--ac:#9a8cff}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 "Space Grotesk","Vazirmatn",system-ui,sans-serif;transition:background .4s}
@@ -20,39 +22,57 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:6px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:8px;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{font-weight:700;font-size:18px;margin-inline-end:auto}
 nav{display:flex;gap:2px;overflow-x:auto}
-nav a{padding:6px 12px;border-radius:99px;color:var(--mu);white-space:nowrap;font-size:14px}
+nav a{padding:6px 12px;border-radius:99px;color:var(--mu);white-space:nowrap;font-size:14px;transition:.2s}
+nav a:hover{color:var(--tx)}
 nav a.on{background:var(--ac);color:#0b0b0f;font-weight:700}
-#lang{border:1px solid var(--line);background:none;border-radius:99px;padding:5px 12px;font-size:13px;margin-inline-start:8px}
+/* language switch (toggle style) */
+#lang{position:relative;display:flex;width:68px;height:32px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0;flex:none}
+#lang span{flex:1;display:grid;place-items:center;font-size:12px;font-weight:700;z-index:1;color:var(--mu);transition:.3s}
+#lang i{position:absolute;top:3px;inset-inline-start:3px;width:30px;height:24px;border-radius:99px;background:var(--ac);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+html[lang=fa] #lang i{transform:translateX(-30px)}
+html[lang=en] #lang span:first-of-type,html[lang=fa] #lang span:last-of-type{color:#0b0b0f}
 main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
 .sec{display:none}.sec.on{display:block}
-/* home */
-.hero{padding:clamp(48px,12vw,120px) 0 40px}
-.hero h1{font-size:clamp(56px,14vw,168px);line-height:.95;margin:0;font-weight:700;letter-spacing:-.04em;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-[dir=rtl] .hero h1{letter-spacing:0;font-weight:800;line-height:1.15}
-.hero p{max-width:560px;color:var(--mu);font-size:clamp(16px,2.4vw,20px);margin:22px 0 28px}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{padding:11px 22px;border-radius:99px;border:1px solid var(--line);font-weight:500}
+/* home: everything important in the first screen */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:clamp(24px,5vw,56px) 0 20px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(46px,9vw,104px);line-height:.95;margin:0;font-weight:700;letter-spacing:-.04em;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+[dir=rtl] h1{letter-spacing:0;font-weight:800;line-height:1.2}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.role{font-size:clamp(17px,2.4vw,22px);margin:14px 0 6px}
+.sum{color:var(--mu);max-width:520px;margin:0 0 20px}
+.btns,.chips,.tools{display:flex;flex-wrap:wrap;gap:10px}
+.chips{margin-top:18px}.tools{margin-top:18px}
+.btn{padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:none;font-weight:500;transition:.25s}
 .btn.p{background:var(--tx);color:#0b0b0f;border-color:var(--tx)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:36px}
-.tile{position:relative;min-height:240px;border-radius:26px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border:1px solid var(--line);transition:transform .3s}
-.tile:hover{transform:translateY(-4px)}
-.tile b{font-size:28px;line-height:1.2}.tile span{color:var(--mu);font-size:14px}
-.tile.m{background:radial-gradient(120% 90% at 80% 0,#3a2f8f66,transparent 60%),#12111f;--t:#8f7cff}
-.tile.g{background:radial-gradient(120% 90% at 80% 0,#a8501e66,transparent 60%),#1a110b;--t:#ff8f45}
-.tile.c{background:radial-gradient(120% 90% at 80% 0,#9c1d3566,transparent 60%),#170d10;--t:#ff4f62}
-.tile b::after{content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--t);margin-top:12px}
-.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:48px;color:var(--mu);font-size:14px}
-.links a:hover{color:var(--tx)}
+.btn:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 30%,transparent);transform:translateY(-2px)}
+.chip{padding:6px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mu);transition:.25s;position:relative}
+.chip:hover{color:var(--tx);border-color:var(--ac);box-shadow:0 6px 20px -6px var(--ac);transform:translateY(-2px)}
+.tools span{font-size:12px;color:var(--mu);padding:3px 10px;border-radius:99px;border:1px dashed var(--line)}
+/* category cards with spinning glow border */
+.cats{display:grid;gap:14px}
+.tile{--c:#8f7cff;position:relative;display:flex;align-items:center;gap:16px;padding:22px;border-radius:22px;background:var(--card);isolation:isolate;transition:transform .3s}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 60%,var(--c),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.35;transition:opacity .3s;animation:spin 4s linear infinite;z-index:-1}
+.tile:hover{transform:translateX(6px)}[dir=rtl] .tile:hover{transform:translateX(-6px)}
+.tile:hover::before{opacity:1}
+@keyframes spin{to{--a:360deg}}
+.tile .dot{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--c) 22%,var(--card));display:grid;place-items:center;font-size:22px;flex:none}
+.tile b{display:block;font-size:22px;line-height:1.2}
+.tile small{color:var(--mu);font-size:14px}
+.tile em{margin-inline-start:auto;font-style:normal;font-size:13px;color:var(--c);white-space:nowrap}
 /* sections */
-.top{padding:44px 0 28px}
+.top{padding:36px 0 18px}
 .top h2{font-size:clamp(36px,7vw,72px);line-height:1.05;margin:0;letter-spacing:-.03em}
 [dir=rtl] .top h2{letter-spacing:0;line-height:1.3}
-.top p{color:var(--mu);margin:10px 0 0;max-width:520px}
-.card{position:relative;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;display:block;width:100%;padding:0;text-align:start}
+.top p{color:var(--mu);margin:8px 0 0;max-width:520px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.f{padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:none;font-size:14px;color:var(--mu);transition:.2s}
+.f.on{background:var(--ac);border-color:var(--ac);color:#0b0b0f;font-weight:700}
+.card{position:relative;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;display:block;width:100%;padding:0;text-align:start;transition:box-shadow .3s,border-color .3s}
+.card:hover{border-color:var(--ac);box-shadow:0 14px 40px -16px var(--ac)}
 .card .ph,.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .card:hover .ph,.card:hover img{transform:scale(1.06)}
 .ph{display:grid;place-items:center;color:var(--mu);font-size:13px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 35%,var(--card)),var(--card))}
@@ -65,8 +85,9 @@ main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
 .g-graphic{columns:250px;column-gap:16px}
 .g-graphic .card{margin-bottom:16px;break-inside:avoid;border-radius:28px 6px 28px 6px}
 .g-game{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
-.g-game .card{aspect-ratio:3/4;border-radius:6px 26px 6px 26px;border-color:color-mix(in srgb,var(--ac) 40%,var(--line))}
-.tag{position:absolute;top:12px;inset-inline-start:12px;background:var(--ac);color:#0b0b0f;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.g-game .card{aspect-ratio:3/4;border-radius:6px 26px 6px 26px}
+.tag{position:absolute;top:12px;inset-inline-start:12px;background:var(--ac);color:#0b0b0f;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;z-index:1}
+.empty{color:var(--mu);padding:40px 0}
 /* modal */
 #modal{position:fixed;inset:0;z-index:50;background:#000d;display:none;overflow-y:auto;padding:max(20px,env(safe-area-inset-top,0px)) 16px max(20px,env(safe-area-inset-bottom,0px))}
 #modal.on{display:block}
@@ -76,7 +97,8 @@ main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
 .media{display:grid;gap:14px;clear:both}
 .media img,.media iframe,.media .ph{width:100%;border-radius:14px;border:0;display:block}
 .media iframe,.media .ph{aspect-ratio:16/9}
-.empty{color:var(--mu);padding:40px 0}
+#toast{position:fixed;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;background:var(--tx);color:#0b0b0f;padding:8px 18px;border-radius:99px;font-size:14px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:60}
+#toast.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -84,7 +106,7 @@ main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
 <header>
   <a class="logo" href="#" id="logo"></a>
   <nav id="nav"></nav>
-  <button id="lang" aria-label="Language"></button>
+  <button id="lang" aria-label="Language"><i></i><span>EN</span><span>FA</span></button>
 </header>
 <main>
   <section class="sec on" id="s-home"></section>
@@ -93,112 +115,100 @@ main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
   <section class="sec" id="s-game"></section>
 </main>
 <div id="modal" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+<div id="toast"></div>
 
 <script>
-/* ============ EDIT HERE ============ */
+/* ================= EDIT HERE ================= */
 const CFG = {
-  name:  {en:"Amin", fa:"امین"},
-  role:  {en:"Graphic & motion designer and illustrator, building worlds for games.",
-          fa:"گرافیست، موشن گرافیست و تصویرگر؛ با هدف طراحی بصری بازی."},
-  resume:"#",                       // link to your CV (PDF)
-  links:{ArtStation:"#", Behance:"#", GitHub:"#", Email:"mailto:you@example.com"}
+  name:   {en:"Amin", fa:"امین"},
+  role:   {en:"Motion & graphic designer, game artist", fa:"موشن گرافیست، گرافیست و هنرمند بازی"},
+  summary:{en:"I make motion graphics, brand visuals and game art, and I’m adding front-end development to what I do.",
+           fa:"موشن گرافیک، هویت بصری و هنر بازی کار می‌کنم و حالا توسعه فرانت‌اند را هم به مهارت‌هایم اضافه می‌کنم."},
+  email:"you@example.com",
+  resume:"#",                                   // link to your CV (PDF)
+  links:{ArtStation:"#", Behance:"#", GitHub:"#", Telegram:"#"},
+  tools:["After Effects","Photoshop","Illustrator","JavaScript","React"]
 };
-
-/* Each work: t=title, d=description, tag (optional), cover = image path,
-   media = list of {img:"works/..jpg"} or {video:"drive/youtube/vimeo link"}, r = card aspect ratio (graphic only) */
+/* t=title d=description c=sub-category tag(optional) cover=image path
+   media=[{img:"works/..jpg"} or {video:"YouTube/Drive/Vimeo link"}]  r=aspect ratio (graphic only) */
 const WORKS = {
   motion:[
-    {t:{en:"Project name",fa:"نام پروژه"},d:{en:"Short description of the video.",fa:"توضیح کوتاه درباره ویدیو."},cover:"",media:[{video:"https://www.youtube.com/watch?v=XXXXXXXXXXX"}]},
-    {t:{en:"Project name",fa:"نام پروژه"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[{video:"https://drive.google.com/file/d/FILE_ID/view"}]},
-    {t:{en:"Project name",fa:"نام پروژه"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[]}
+    {c:{en:"Explainer",fa:"معرفی"},t:{en:"Project name",fa:"نام پروژه"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[{video:"https://www.youtube.com/watch?v=XXXXXXXXXXX"}]},
+    {c:{en:"Logo motion",fa:"لوگو موشن"},t:{en:"Project name",fa:"نام پروژه"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[{video:"https://drive.google.com/file/d/FILE_ID/view"}]},
+    {c:{en:"Explainer",fa:"معرفی"},t:{en:"Project name",fa:"نام پروژه"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[]}
   ],
   graphic:[
-    {t:{en:"Cover artwork",fa:"کاور"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",r:"1/1",media:[{img:"works/graphic/cover1.jpg"}]},
-    {t:{en:"Catalog",fa:"کاتالوگ"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",r:"3/4",media:[]},
-    {t:{en:"Social banner",fa:"بنر شبکه اجتماعی"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",r:"4/3",media:[]},
-    {t:{en:"Poster",fa:"پوستر"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",r:"2/3",media:[]}
+    {c:{en:"Branding",fa:"برندینگ"},t:{en:"Cover artwork",fa:"کاور"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",r:"1/1",media:[{img:"works/graphic/cover1.jpg"}]},
+    {c:{en:"Print",fa:"چاپی"},t:{en:"Catalog",fa:"کاتالوگ"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",r:"3/4",media:[]},
+    {c:{en:"Social",fa:"شبکه اجتماعی"},t:{en:"Banner",fa:"بنر"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",r:"4/3",media:[]},
+    {c:{en:"Print",fa:"چاپی"},t:{en:"Poster",fa:"پوستر"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",r:"2/3",media:[]}
   ],
   game:[
-    {tag:{en:"Character",fa:"کاراکتر"},t:{en:"Character name",fa:"نام کاراکتر"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[{img:"works/game/char1.jpg"}]},
-    {tag:{en:"Environment",fa:"محیط"},t:{en:"Environment name",fa:"نام محیط"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[]},
-    {tag:{en:"Vehicle",fa:"وسیله"},t:{en:"Vehicle name",fa:"نام وسیله"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[]}
+    {c:{en:"Character",fa:"کاراکتر"},tag:{en:"Character",fa:"کاراکتر"},t:{en:"Character name",fa:"نام کاراکتر"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[{img:"works/game/char1.jpg"}]},
+    {c:{en:"Environment",fa:"محیط"},tag:{en:"Environment",fa:"محیط"},t:{en:"Environment name",fa:"نام محیط"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[]},
+    {c:{en:"Props",fa:"وسیله"},tag:{en:"Props",fa:"وسیله"},t:{en:"Prop name",fa:"نام وسیله"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[]}
   ]
 };
-/* =================================== */
-
-const UI = {
-  en:{home:"Home",motion:"Motion",graphic:"Graphic",game:"Game art",lang:"فارسی",
-      resume:"Download CV",view:"View work",
-      motionD:"Explainers, ads and animation.",graphicD:"Covers, catalogs and brand design.",gameD:"Characters, environments and concept art.",
-      empty:"Nothing here yet.",close:"Close"},
-  fa:{home:"خانه",motion:"موشن",graphic:"گرافیک",game:"هنر بازی",lang:"English",
-      resume:"دانلود رزومه",view:"دیدن نمونه‌کارها",
-      motionD:"ویدیوهای معرفی، تبلیغ و انیمیشن.",graphicD:"کاور، کاتالوگ و طراحی برند.",gameD:"کاراکتر، محیط و کانسپت آرت.",
-      empty:"هنوز چیزی اضافه نشده.",close:"بستن"}
+/* ============================================= */
+const UI={
+  en:{home:"Home",motion:"Motion",graphic:"Graphic",game:"Game art",resume:"Download CV",copy:"Copy email",copied:"Email copied",all:"All",
+      motionD:"Explainers, ads and animation",graphicD:"Covers, catalogs and brand design",gameD:"Characters, environments and concept art",
+      pageD:{motion:"Explainers, ads and animation.",graphic:"Covers, catalogs and brand design.",game:"Characters, environments and concept art."},
+      works:"works",soon:"coming soon",empty:"Nothing here yet.",close:"Close"},
+  fa:{home:"خانه",motion:"موشن",graphic:"گرافیک",game:"هنر بازی",resume:"دانلود رزومه",copy:"کپی ایمیل",copied:"ایمیل کپی شد",all:"همه",
+      motionD:"ویدیوهای معرفی، تبلیغ و انیمیشن",graphicD:"کاور، کاتالوگ و طراحی برند",gameD:"کاراکتر، محیط و کانسپت آرت",
+      pageD:{motion:"ویدیوهای معرفی، تبلیغ و انیمیشن.",graphic:"کاور، کاتالوگ و طراحی برند.",game:"کاراکتر، محیط و کانسپت آرت."},
+      works:"نمونه",soon:"به‌زودی",empty:"هنوز چیزی اضافه نشده.",close:"بستن"}
 };
-const KEYS=["motion","graphic","game"];
-let L = (navigator.language||"").startsWith("fa") ? "fa" : "en";
+const KEYS=["motion","graphic","game"], ICON={motion:"▶",graphic:"✦",game:"◆"}, COL={motion:"#8f7cff",graphic:"#ff8f45",game:"#ff4f62"};
+let L=(navigator.language||"").startsWith("fa")?"fa":"en", F={motion:"",graphic:"",game:""};
 const $=s=>document.querySelector(s);
+const num=n=>n.toLocaleString(L==="fa"?"fa-IR":"en");
 
-function embed(u){
-  let m;
-  if(m=u.match(/drive\.google\.com\/file\/d\/([^/?]+)/)) return "https://drive.google.com/file/d/"+m[1]+"/preview";
-  if(m=u.match(/(?:youtu\.be\/|v=)([\w-]{11})/)) return "https://www.youtube.com/embed/"+m[1];
-  if(m=u.match(/vimeo\.com\/(\d+)/)) return "https://player.vimeo.com/video/"+m[1];
-  return u;
-}
-function cardHTML(k,w,i){
-  const t=w.t[L];
-  const pic = w.cover ? `<img src="${w.cover}" alt="${t}" loading="lazy">`
-                      : `<div class="ph" style="aspect-ratio:${w.r||"auto"};height:${w.r?"auto":"100%"}">${t}</div>`;
-  const tag = w.tag ? `<span class="tag">${w.tag[L]}</span>` : "";
-  return `<button class="card" data-k="${k}" data-i="${i}">${pic}${tag}<div class="cap"><b>${t}</b><span>${w.d[L]}</span></div></button>`;
-}
-function render(){
-  const T=UI[L], C=CFG;
-  document.documentElement.lang=L; document.documentElement.dir=L==="fa"?"rtl":"ltr";
+function embed(u){let m;
+  if(m=u.match(/drive\.google\.com\/file\/d\/([^/?]+)/))return"https://drive.google.com/file/d/"+m[1]+"/preview";
+  if(m=u.match(/(?:youtu\.be\/|v=)([\w-]{11})/))return"https://www.youtube.com/embed/"+m[1];
+  if(m=u.match(/vimeo\.com\/(\d+)/))return"https://player.vimeo.com/video/"+m[1];
+  return u}
+function cardHTML(k,w,i){const t=w.t[L];
+  const pic=w.cover?`<img src="${w.cover}" alt="${t}" loading="lazy">`:`<div class="ph" style="aspect-ratio:${w.r||"auto"};height:${w.r?"auto":"100%"}">${t}</div>`;
+  return `<button class="card" data-k="${k}" data-i="${i}">${pic}${w.tag?`<span class="tag">${w.tag[L]}</span>`:""}<div class="cap"><b>${t}</b><span>${w.d[L]}</span></div></button>`}
+function renderSec(k){const T=UI[L],list=WORKS[k];
+  const cats=[...new Map(list.map(w=>[w.c.en,w.c])).values()];
+  const fil=cats.length>1?`<div class="filters"><button class="f ${F[k]?"":"on"}" data-k="${k}" data-f="">${T.all}</button>${cats.map(c=>`<button class="f ${F[k]===c.en?"on":""}" data-k="${k}" data-f="${c.en}">${c[L]}</button>`).join("")}</div>`:"";
+  const items=list.map((w,i)=>[w,i]).filter(([w])=>!F[k]||w.c.en===F[k]);
+  $("#s-"+k).innerHTML=`<div class="top"><h2>${T[k]}</h2><p>${T.pageD[k]}</p></div>${fil}`+
+    (items.length?`<div class="g-${k}">${items.map(([w,i])=>cardHTML(k,w,i)).join("")}</div>`:`<div class="empty">${T.empty}</div>`)}
+function render(){const T=UI[L],C=CFG;
+  document.documentElement.lang=L;document.documentElement.dir=L==="fa"?"rtl":"ltr";
   $("#logo").textContent=C.name[L];
-  $("#lang").textContent=T.lang;
   $("#nav").innerHTML=["home",...KEYS].map(k=>`<a href="${k==="home"?"#":"#"+k}" data-k="${k}">${T[k]}</a>`).join("");
-  const lk=Object.entries(C.links).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
-  $("#s-home").innerHTML=`<div class="hero"><h1>${C.name[L]}</h1><p>${C.role[L]}</p>
-    <div class="btns"><a class="btn p" href="${C.resume}" target="_blank" rel="noopener">${T.resume}</a><a class="btn" href="#motion">${T.view}</a></div></div>
-    <div class="tiles">
-      <a class="tile m" href="#motion"><b>${T.motion}</b><span>${T.motionD}</span></a>
-      <a class="tile g" href="#graphic"><b>${T.graphic}</b><span>${T.graphicD}</span></a>
-      <a class="tile c" href="#game"><b>${T.game}</b><span>${T.gameD}</span></a>
-    </div><div class="links">${lk}</div>`;
-  KEYS.forEach(k=>{
-    const list=WORKS[k];
-    $("#s-"+k).innerHTML=`<div class="top"><h2>${T[k]}</h2><p>${T[k+"D"]}</p></div>`+
-      (list.length?`<div class="g-${k}">${list.map((w,i)=>cardHTML(k,w,i)).join("")}</div>`:`<div class="empty">${T.empty}</div>`);
-  });
-  route();
-}
-function route(){
-  const h=location.hash.slice(1), s=KEYS.includes(h)?h:"home";
+  const links=Object.entries(C.links).map(([n,u])=>`<a class="chip" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
+  $("#s-home").innerHTML=`<div class="hero"><div>
+    <h1>${C.name[L]}</h1><p class="role">${C.role[L]}</p><p class="sum">${C.summary[L]}</p>
+    <div class="btns"><a class="btn p" href="${C.resume}" target="_blank" rel="noopener">${T.resume}</a><button class="btn" id="copy">${T.copy}</button></div>
+    <div class="chips"><a class="chip" href="mailto:${C.email}">${C.email}</a>${links}</div>
+    <div class="tools">${C.tools.map(x=>`<span>${x}</span>`).join("")}</div></div>
+    <div class="cats">${KEYS.map(k=>`<a class="tile" href="#${k}" style="--c:${COL[k]}"><div class="dot">${ICON[k]}</div><div><b>${T[k]}</b><small>${T[k+"D"]}</small></div><em>${WORKS[k].length?num(WORKS[k].length)+" "+T.works:T.soon}</em></a>`).join("")}</div></div>`;
+  KEYS.forEach(renderSec);route()}
+function route(){const h=location.hash.slice(1),s=KEYS.includes(h)?h:"home";
   document.body.dataset.s=s;
   document.querySelectorAll(".sec").forEach(e=>e.classList.toggle("on",e.id==="s-"+s));
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===s));
-  window.scrollTo(0,0);
-}
-function openWork(k,i){
-  const w=WORKS[k][i], T=UI[L];
-  const media=w.media.map(m=>m.video?`<iframe src="${embed(m.video)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`
-                                   :`<img src="${m.img}" alt="${w.t[L]}" loading="lazy">`).join("")
-              || (w.cover?`<img src="${w.cover}" alt="${w.t[L]}">`:`<div class="ph">${w.t[L]}</div>`);
+  window.scrollTo(0,0)}
+function openWork(k,i){const w=WORKS[k][i],T=UI[L];
+  const media=w.media.map(m=>m.video?`<iframe src="${embed(m.video)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`:`<img src="${m.img}" alt="${w.t[L]}" loading="lazy">`).join("")||(w.cover?`<img src="${w.cover}" alt="${w.t[L]}">`:`<div class="ph">${w.t[L]}</div>`);
   $("#box").innerHTML=`<button class="x" aria-label="${T.close}">×</button><h3>${w.t[L]}</h3><p>${w.d[L]}</p><div class="media">${media}</div>`;
-  $("#modal").classList.add("on"); document.body.style.overflow="hidden";
-  $("#box .x").focus();
-}
-function closeModal(){ $("#modal").classList.remove("on"); $("#box").innerHTML=""; document.body.style.overflow=""; }
-
+  $("#modal").classList.add("on");document.body.style.overflow="hidden";$("#box .x").focus()}
+function closeModal(){$("#modal").classList.remove("on");$("#box").innerHTML="";document.body.style.overflow=""}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
 document.addEventListener("click",e=>{
-  const c=e.target.closest(".card"); if(c) return openWork(c.dataset.k,+c.dataset.i);
-  if(e.target.closest(".x")||e.target.id==="modal") closeModal();
-});
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
-$("#lang").addEventListener("click",()=>{ L=L==="en"?"fa":"en"; closeModal(); render(); });
+  const c=e.target.closest(".card");if(c)return openWork(c.dataset.k,+c.dataset.i);
+  const f=e.target.closest(".f");if(f){F[f.dataset.k]=f.dataset.f;return renderSec(f.dataset.k),$("#s-"+f.dataset.k).classList.add("on")}
+  if(e.target.closest("#copy")){(navigator.clipboard?navigator.clipboard.writeText(CFG.email):Promise.reject()).then(()=>toast(UI[L].copied),()=>toast(CFG.email));return}
+  if(e.target.closest(".x")||e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("#lang").addEventListener("click",()=>{L=L==="en"?"fa":"en";closeModal();render()});
 window.addEventListener("hashchange",route);
 render();
 </script>
