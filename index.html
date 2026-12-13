@@ -125,13 +125,14 @@ const CFG = {
   summary:{en:"I make motion graphics, brand visuals and game art, and I’m adding front-end development to what I do.",
            fa:"موشن گرافیک، هویت بصری و هنر بازی کار می‌کنم و حالا توسعه فرانت‌اند را هم به مهارت‌هایم اضافه می‌کنم."},
   email:"you@example.com",
-  resume:"#",                                   // link to your CV (PDF)
+  resume:"CV.pdf",                                   // link to your CV (PDF)
   links:{ArtStation:"#", Behance:"#", GitHub:"#", Telegram:"#"},
-  tools:["After Effects","Photoshop","Illustrator","JavaScript","React"]
+  tools:["After Effects","Photoshop","Illustrator","JavaScript","React"],
+  sb:{url:"https://jucvmphycanqhhfuowgq.supabase.co",key:"sb_publishable_sbTQHP8f7FuiKrhkVO3x8g_yXvsrCa_"}   // Supabase URL + anon key (leave empty to use the sample WORKS below)
 };
 /* t=title d=description c=sub-category tag(optional) cover=image path
    media=[{img:"works/..jpg"} or {video:"YouTube/Drive/Vimeo link"}]  r=aspect ratio (graphic only) */
-const WORKS = {
+let WORKS = {
   motion:[
     {c:{en:"Explainer",fa:"معرفی"},t:{en:"Project name",fa:"نام پروژه"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[{video:"https://www.youtube.com/watch?v=XXXXXXXXXXX"}]},
     {c:{en:"Logo motion",fa:"لوگو موشن"},t:{en:"Project name",fa:"نام پروژه"},d:{en:"Short description.",fa:"توضیح کوتاه."},cover:"",media:[{video:"https://drive.google.com/file/d/FILE_ID/view"}]},
@@ -170,8 +171,9 @@ function embed(u){let m;
   if(m=u.match(/(?:youtu\.be\/|v=)([\w-]{11})/))return"https://www.youtube.com/embed/"+m[1];
   if(m=u.match(/vimeo\.com\/(\d+)/))return"https://player.vimeo.com/video/"+m[1];
   return u}
+function cover(w){if(w.cover)return w.cover;const v=(w.media.find(m=>m.video)||{}).video||"",m=v.match(/(?:youtu\.be\/|v=)([\w-]{11})/);return m?"https://img.youtube.com/vi/"+m[1]+"/hqdefault.jpg":""}
 function cardHTML(k,w,i){const t=w.t[L];
-  const pic=w.cover?`<img src="${w.cover}" alt="${t}" loading="lazy">`:`<div class="ph" style="aspect-ratio:${w.r||"auto"};height:${w.r?"auto":"100%"}">${t}</div>`;
+  const cv=cover(w),pic=cv?`<img src="${cv}" alt="${t}" loading="lazy">`:`<div class="ph" style="aspect-ratio:${w.r||"auto"};height:${w.r?"auto":"100%"}">${t}</div>`;
   return `<button class="card" data-k="${k}" data-i="${i}">${pic}${w.tag?`<span class="tag">${w.tag[L]}</span>`:""}<div class="cap"><b>${t}</b><span>${w.d[L]}</span></div></button>`}
 function renderSec(k){const T=UI[L],list=WORKS[k];
   const cats=[...new Map(list.map(w=>[w.c.en,w.c])).values()];
@@ -210,7 +212,18 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 $("#lang").addEventListener("click",()=>{L=L==="en"?"fa":"en";closeModal();render()});
 window.addEventListener("hashchange",route);
-render();
+async function loadRemote(){
+  if(!CFG.sb.url)return;
+  const bi=(a,b)=>({en:a||b||"",fa:b||a||""});
+  try{
+    const r=await fetch(CFG.sb.url+"/rest/v1/works?select=*&order=pos.asc",{headers:{apikey:CFG.sb.key,Authorization:"Bearer "+CFG.sb.key}});
+    if(!r.ok)throw 0;
+    WORKS={motion:[],graphic:[],game:[]};
+    (await r.json()).forEach(x=>{const c=bi(x.cat_en||"Other",x.cat_fa||"سایر");
+      WORKS[x.section]&&WORKS[x.section].push({c,tag:x.section==="game"?c:null,t:bi(x.title_en,x.title_fa),d:bi(x.desc_en,x.desc_fa),cover:x.cover||"",r:x.ratio||"",media:x.media||[]})});
+  }catch(e){WORKS={motion:[],graphic:[],game:[]}}
+}
+loadRemote().then(render);
 </script>
 </body>
 </html>
