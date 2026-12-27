@@ -76,13 +76,14 @@ button.d{color:#ff6b7a}
 <div id="msg"></div>
 
 <script>
+window.addEventListener("error",e=>{const m=document.querySelector("#msg");if(m){m.textContent="خطای فنی: "+(e.message||"بارگذاری نشد")+". صفحه را تازه‌سازی کن.";m.classList.add("on")}});window.addEventListener("unhandledrejection",e=>{const m=document.querySelector("#msg");if(m){m.textContent="خطا: "+(e.reason?.message||e.reason||"ارتباط ناموفق") ;m.classList.add("on")}});
 const SB={url:"https://jucvmphycanqhhfuowgq.supabase.co",key:"sb_publishable_sbTQHP8f7FuiKrhkVO3x8g_yXvsrCa_"};   // same two values as in index.html
 const sb=supabase.createClient(SB.url,SB.key);
 const $=s=>document.querySelector(s), NAMES={motion:"موشن",graphic:"گرافیک",game:"هنر بازی"};
 let rows=[],sec="motion",cur=null,media=[],cover="",ratio="";
 
 const say=t=>{const m=$("#msg");m.textContent=t;m.classList.add("on");setTimeout(()=>m.classList.remove("on"),2500)};
-async function boot(){const {data}=await sb.auth.getSession();data.session?open():($("#login").classList.remove("hide"),$("#app").classList.add("hide"))}
+async function boot(){try{if(!window.supabase?.createClient)throw new Error("کتابخانه ورود بارگذاری نشده؛ اتصال اینترنت یا فیلترشکن را بررسی کن.");const {data,error}=await sb.auth.getSession();if(error)throw error;data.session?await open():($("#login").classList.remove("hide"),$("#app").classList.add("hide"))}catch(e){$("#login").classList.remove("hide");$("#app").classList.add("hide");say("خطا در آماده‌سازی پنل: "+(e.message||e))}}
 async function open(){$("#login").classList.add("hide");$("#app").classList.remove("hide");await load()}
 async function load(){const {data,error}=await sb.from("works").select("*").order("pos",{ascending:true});if(error)return say("خطا: "+error.message);rows=data;draw()}
 function draw(){
@@ -126,7 +127,7 @@ async function move(i,d){const l=rows.filter(r=>r.section===sec),a=l[i],b=l[i+d]
   await sb.from("works").update({pos:b.pos}).eq("id",a.id);await sb.from("works").update({pos:a.pos}).eq("id",b.id);await load()}
 
 document.addEventListener("click",async e=>{const t=e.target,d=t.dataset;
-  if(t.id==="go"){const {error}=await sb.auth.signInWithPassword({email:$("#em").value,password:$("#pw").value});error?say("ورود ناموفق: "+error.message):open()}
+  if(t.id==="go"){const b=t;b.disabled=true;b.textContent="در حال ورود…";try{if(!window.supabase?.createClient)throw new Error("کتابخانه ورود بارگذاری نشده؛ اتصال اینترنت یا فیلترشکن را بررسی کن.");const {data,error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(error)throw error;if(!data.session)throw new Error("نشست ورود ایجاد نشد.");say("ورود موفق بود؛ در حال بارگذاری پنل…");await open()}catch(e){say("ورود ناموفق: "+(e.message||e))}finally{b.disabled=false;b.textContent="ورود"}}
   else if(t.id==="out"){await sb.auth.signOut();boot()}
   else if(t.id==="new")edit(null);
   else if(t.id==="cancel")$("#form").classList.add("hide");
