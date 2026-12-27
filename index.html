@@ -232,7 +232,7 @@ function render(){const T=UI[L],C=CFG;
       <a class="hero-link" href="#game">${L==="fa"?"مشاهده پروژه‌ها":"EXPLORE GAME ART"} ↗</a>
     </div>
     <div class="hero-portrait">
-      <img src="assets/hero-portrait.jpg" alt="${C.name.en} — split-style portrait" onerror="this.style.display='none'">
+      <img src="assets/hero-portrait.jpg" alt="${C.name.en} — split-style portrait" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
       <div class="portrait-placeholder"><span>${L==="fa"?"جایگاه پرتره نهایی":"PORTRAIT ARTWORK"}<br>PAINTERLY / REALISTIC</span></div>
       <div class="hero-name">${C.name.en.toUpperCase()}</div>
     </div>
