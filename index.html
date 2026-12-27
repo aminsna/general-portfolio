@@ -254,7 +254,7 @@ function route(){const h=location.hash.slice(1),s=KEYS.includes(h)?h:"home";
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===s));
   window.scrollTo(0,0)}
 function openWork(k,i){const w=WORKS[k][i],T=UI[L];
-  const media=w.media.map(m=>m.video?`<iframe src="${embed(m.video)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`:`<img src="${m.img}" alt="${w.t[L]}" loading="lazy">`).join("")||(w.cover?`<img src="${w.cover}" alt="${w.t[L]}">`:`<div class="ph">${w.t[L]}</div>`);
+  const media=w.media.map(m=>{const url=m.url||m.video||m.img||"";const type=m.type||(m.video?"video":m.img?"image":"");return type==="video"||/\\.mp4(?:$|\\?)/i.test(url)?`<video src="${url}" controls playsinline preload="metadata" poster="${m.poster||w.cover||""}></video>`:`<img src="${url}" alt="${m.caption_en||w.t[L]}" loading="lazy">`}).join("")||(w.cover?`<img src="${w.cover}" alt="${w.t[L]}">`:`<div class="ph">${w.t[L]}</div>`);
   $("#box").innerHTML=`<button class="x" aria-label="${T.close}">×</button><h3>${w.t[L]}</h3><p>${w.d[L]}</p><div class="media">${media}</div>`;
   $("#modal").classList.add("on");document.body.style.overflow="hidden";$("#box .x").focus()}
 function closeModal(){$("#modal").classList.remove("on");$("#box").innerHTML="";document.body.style.overflow=""}
@@ -271,12 +271,13 @@ async function loadRemote(){
   if(!CFG.sb.url)return;
   const bi=(a,b)=>({en:a||b||"",fa:b||a||""});
   try{
-    const r=await fetch(CFG.sb.url+"/rest/v1/works?select=*&order=pos.asc",{headers:{apikey:CFG.sb.key,Authorization:"Bearer "+CFG.sb.key}});
-    if(!r.ok)throw 0;
+    const r=await fetch(CFG.sb.url+"/rest/v1/works?select=*&published=eq.true&order=pos.asc",{headers:{apikey:CFG.sb.key,Authorization:"Bearer "+CFG.sb.key}});
+    if(!r.ok)throw new Error("Portfolio data could not be loaded");
+    const rows=await r.json();
     WORKS={motion:[],graphic:[],game:[]};
-    (await r.json()).forEach(x=>{const c=bi(x.cat_en||"Other",x.cat_fa||"سایر");
-      WORKS[x.section]&&WORKS[x.section].push({c,tag:x.section==="game"?c:null,t:bi(x.title_en,x.title_fa),d:bi(x.desc_en,x.desc_fa),cover:x.cover||"",r:x.ratio||"",media:x.media||[]})});
-  }catch(e){WORKS={motion:[],graphic:[],game:[]}}
+    rows.forEach(x=>{const c=bi(x.cat_en||"Other",x.cat_fa||"سایر");
+      WORKS[x.section]&&WORKS[x.section].push({id:x.id,c,tag:x.section==="game"?c:null,t:bi(x.title_en,x.title_fa),d:bi(x.desc_en,x.desc_fa),cover:x.cover||"",r:x.ratio||"",media:x.media||[],project_group:x.project_group||"",featured:!!x.featured,media_type:x.media_type||"image"})});
+  }catch(e){console.error("Portfolio loading error:",e);WORKS={motion:[],graphic:[],game:[]}}
 }
 loadRemote().then(render);
 </script>
