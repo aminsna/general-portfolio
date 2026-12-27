@@ -59,8 +59,13 @@ button.d{color:#ff6b7a}
     <div class="row"><div><label>توضیح (فارسی)</label><textarea id="dfa"></textarea></div><div><label>Description (English)</label><textarea id="den" dir="ltr"></textarea></div></div>
     <label>آپلود عکس (چند تا هم‌زمان؛ خودکار کوچک و فشرده می‌شود)</label>
     <input id="files" type="file" accept="image/*" multiple>
-    <label>لینک ویدیو (یوتیوب، درایو یا Vimeo)، هر خط یک لینک</label>
+    <label>آپلود ویدیوهای MP4 (چند فایل هم‌زمان)</label>
+    <input id="videos" type="file" accept="video/mp4" multiple>
+    <label>لینک ویدیوهای قدیمی (اختیاری؛ هر خط یک لینک)</label>
     <textarea id="vids" dir="ltr"></textarea>
+    <div class="row"><div><label>شناسه گروه پروژه (اختیاری؛ برای اجزای یک پروژه مثل Game Jam)</label><input id="group" dir="ltr" placeholder="game-jam-2026"></div><div><label>ترتیب نمایش</label><input id="pos" type="number" value="0"></div></div>
+    <label><input id="featured" type="checkbox" style="width:auto"> نمایش در صفحه اصلی</label>
+    <label><input id="published" type="checkbox" style="width:auto"> انتشار عمومی</label>
     <label>کاور اختصاصی (اختیاری؛ اگر نگذاری، اولین عکس یا تامبنیل یوتیوب استفاده می‌شود)</label>
     <input id="cov" type="file" accept="image/*">
     <div class="thumbs" id="thumbs"></div>
@@ -90,23 +95,29 @@ function edit(r){cur=r||null;$("#form").classList.remove("hide");
   $("#section").value=r?r.section:sec;$("#tfa").value=r?.title_fa||"";$("#ten").value=r?.title_en||"";$("#cfa").value=r?.cat_fa||"";$("#cen").value=r?.cat_en||"";
   $("#dfa").value=r?.desc_fa||"";$("#den").value=r?.desc_en||"";
   media=(r?.media||[]).filter(m=>m.img);$("#vids").value=(r?.media||[]).filter(m=>m.video).map(m=>m.video).join("\n");
-  cover=r?.cover||"";ratio=r?.ratio||"";$("#files").value="";$("#cov").value="";thumbs();$("#form").scrollIntoView({behavior:"smooth"})}
+  $("#group").value=r?.project_group||"";$("#pos").value=r?.pos??0;$("#featured").checked=!!r?.featured;$("#published").checked=!!r?.published;
+  cover=r?.cover||"";ratio=r?.ratio||"";$("#files").value="";$("#videos").value="";$("#cov").value="";thumbs();$("#form").scrollIntoView({behavior:"smooth"})}
 async function shrink(f){const b=await createImageBitmap(f),s=Math.min(1,1800/b.width),c=document.createElement("canvas");c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);
   c.getContext("2d").drawImage(b,0,0,c.width,c.height);return{blob:await new Promise(r=>c.toBlob(r,"image/webp",.85)),ratio:c.width+"/"+c.height}}
-async function upload(f){const {blob,ratio}=await shrink(f),p=Date.now()+"-"+Math.random().toString(36).slice(2,7)+".webp";
+async function upload(f){const {blob,ratio}=await shrink(f),p="portfolio/"+Date.now()+"-"+Math.random().toString(36).slice(2,7)+".webp";
   const {error}=await sb.storage.from("works").upload(p,blob,{contentType:"image/webp"});if(error)throw error;
   return{url:sb.storage.from("works").getPublicUrl(p).data.publicUrl,ratio}}
+async function uploadVideo(f){const ext="mp4",p="portfolio/"+Date.now()+"-"+Math.random().toString(36).slice(2,7)+"."+ext;
+  const {error}=await sb.storage.from("works").upload(p,f,{contentType:"video/mp4"});if(error)throw error;
+  return sb.storage.from("works").getPublicUrl(p).data.publicUrl}
 async function save(){
   const btn=$("#save");btn.disabled=true;btn.textContent="در حال ذخیره…";
   try{
     for(const f of $("#files").files){const u=await upload(f);media.push({img:u.url});if(!ratio)ratio=u.ratio}
     if($("#cov").files[0]){cover=(await upload($("#cov").files[0])).url}
     const vids=$("#vids").value.split("\n").map(s=>s.trim()).filter(Boolean).map(v=>({video:v}));
+    for(const f of $("#videos").files){const url=await uploadVideo(f);vids.push({video:url,type:"video",name:f.name})}
     const all=[...media,...vids], firstImg=media[0]?.img||"";
     const sectionV=$("#section").value;
     const row={section:sectionV,title_fa:$("#tfa").value,title_en:$("#ten").value,cat_fa:$("#cfa").value,cat_en:$("#cen").value,desc_fa:$("#dfa").value,desc_en:$("#den").value,
-      media:all,cover:cover||firstImg,ratio:ratio||""};
-    const q=cur?sb.from("works").update(row).eq("id",cur.id):sb.from("works").insert({...row,pos:(Math.max(-1,...rows.map(r=>r.pos))+1)});
+      media:all,cover:cover||firstImg,ratio:ratio||"",project_group:$("#group").value,pos:Number($("#pos").value)||0,
+      featured:$("#featured").checked,published:$("#published").checked,media_type:vids.length?(media.length?"mixed":"video"):"image",updated_at:new Date().toISOString()};
+    const q=cur?sb.from("works").update(row).eq("id",cur.id):sb.from("works").insert(row);
     const {error}=await q;if(error)throw error;
     sec=sectionV;$("#form").classList.add("hide");say("ذخیره شد");await load()
   }catch(e){say("خطا: "+(e.message||e))}
