@@ -95,7 +95,7 @@ function edit(r){cur=r||null;$("#form").classList.remove("hide");
   $("#section").value=r?r.section:sec;$("#tfa").value=r?.title_fa||"";$("#ten").value=r?.title_en||"";$("#cfa").value=r?.cat_fa||"";$("#cen").value=r?.cat_en||"";
   $("#dfa").value=r?.desc_fa||"";$("#den").value=r?.desc_en||"";
   media=(r?.media||[]).filter(m=>m.img);$("#vids").value=(r?.media||[]).filter(m=>m.video).map(m=>m.video).join("\n");
-  $("#group").value=r?.project_group||"";$("#pos").value=r?.pos??0;$("#featured").checked=!!r?.featured;$("#published").checked=!!r?.published;
+  $("#group").value=r?.project_group||"";$("#pos").value=r?.pos??(Math.max(-1,...rows.filter(x=>x.section===(r?.section||sec)).map(x=>Number(x.pos)||0))+1);$("#featured").checked=!!r?.featured;$("#published").checked=!!r?.published;
   cover=r?.cover||"";ratio=r?.ratio||"";$("#files").value="";$("#videos").value="";$("#cov").value="";thumbs();$("#form").scrollIntoView({behavior:"smooth"})}
 async function shrink(f){const b=await createImageBitmap(f),s=Math.min(1,1800/b.width),c=document.createElement("canvas");c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);
   c.getContext("2d").drawImage(b,0,0,c.width,c.height);return{blob:await new Promise(r=>c.toBlob(r,"image/webp",.85)),ratio:c.width+"/"+c.height}}
