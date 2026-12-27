@@ -95,7 +95,7 @@ h1{font-size:clamp(46px,9vw,104px);line-height:.95;margin:0;font-weight:700;lett
 .box h3{font-size:28px;margin:6px 0}.box p{color:var(--mu);margin:0 0 16px;max-width:640px}
 .x{float:inline-end;border:1px solid var(--line);background:none;border-radius:99px;width:40px;height:40px;font-size:20px}
 .media{display:grid;gap:14px;clear:both}
-.media img,.media iframe,.media .ph{width:100%;border-radius:14px;border:0;display:block}
+.media img,.media iframe,.media video,.media .ph{width:100%;border-radius:14px;border:0;display:block}.media video{max-height:78vh;background:#000}
 .media iframe,.media .ph{aspect-ratio:16/9}
 #toast{position:fixed;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));margin:auto;width:max-content;background:var(--tx);color:#0b0b0f;padding:8px 18px;border-radius:99px;font-size:14px;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:60}
 #toast.on{opacity:1;transform:none}
@@ -246,7 +246,9 @@ function render(){const T=UI[L],C=CFG;
   <div class="hero-bottom">
     <a class="btn p" href="${C.resume}" target="_blank" rel="noopener">${T.resume}</a>
     <a class="btn" href="mailto:${C.email}">CONTACT ↗</a>
-  </div>`;
+  </div>
+  <div class="top"><h2>${L==="fa"?"نمونه‌کارهای منتخب":"Selected Work"}</h2><p>${L==="fa"?"چند پروژه از دو حوزه‌ی اصلی فعالیت من.":"A selection across my two creative disciplines."}</p></div>
+  <div class="g-motion">${KEYS.flatMap(k=>WORKS[k].map((w,i)=>({k,w,i}))).filter(x=>x.w.featured).slice(0,4).map(x=>cardHTML(x.k,x.w,x.i)).join("")||'<div class="empty">'+(L==="fa"?"نمونه‌کار منتخب هنوز منتشر نشده است.":"Featured projects will appear here once published.")+'</div>'}</div>`;
   KEYS.forEach(renderSec);route()}
 function route(){const h=location.hash.slice(1),s=KEYS.includes(h)?h:"home";
   document.body.dataset.s=s;
